@@ -1,0 +1,218 @@
+:root {
+    --steam-bg:     #1b2838;
+    --steam-dark:   #171a21;
+    --steam-card:   #16202d;
+    --steam-mid:    #2a475e;
+    --steam-blue:   #1a9fff;
+    --steam-blue-l: #66c0f4;
+    --steam-text:   #c6d4df;
+    --steam-muted:  #7a9bb5;
+    --steam-border: #2a475e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--steam-bg);
+    color: var(--steam-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── NAVBAR ─── */
+.navbar {
+    background: var(--steam-dark);
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--steam-blue), #0a5fb4);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.brand-name span { color: var(--steam-blue-l); }
+
+/* ─── BG HERO ─── */
+.login-bg {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,159,255,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(26,159,255,0.05) 0%, transparent 70%);
+}
+
+/* ─── CARD ─── */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--steam-card);
+    border: 1px solid var(--steam-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(to bottom, #2a475e, #1b3a52);
+    padding: 18px 24px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--steam-blue-l);
+    letter-spacing: 0.3px;
+}
+
+.card-header p {
+    font-size: 12px;
+    color: var(--steam-muted);
+    margin-top: 4px;
+}
+
+.card-body { padding: 24px; }
+
+.form-group { margin-bottom: 16px; }
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--steam-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    background: var(--steam-mid);
+    border: 1px solid var(--steam-border);
+    border-radius: 3px;
+    padding: 10px 12px;
+    color: var(--steam-text);
+    font-size: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--steam-blue);
+    box-shadow: 0 0 0 2px rgba(26,159,255,0.2);
+}
+
+input::placeholder { color: var(--steam-muted); }
+
+.btn-signin {
+    width: 100%;
+    background: linear-gradient(to bottom, #4b8ac0, #2c6e9e);
+    border: none;
+    border-radius: 3px;
+    padding: 11px;
+    color: #c6e3fa;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+}
+
+.btn-signin:hover {
+    background: linear-gradient(to bottom, #5a9fd4, #3a80b4);
+    color: #fff;
+}
+
+.error-box {
+    background: rgba(180,50,50,0.15);
+    border: 1px solid rgba(200,50,50,0.4);
+    color: #ff8a8a;
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--steam-border);
+    margin: 18px 0;
+}
+
+.test-hint {
+    background: rgba(26,159,255,0.07);
+    border: 1px solid rgba(26,159,255,0.2);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--steam-muted);
+    line-height: 1.6;
+}
+
+.test-hint strong { color: var(--steam-blue-l); }
+
+.card-footer {
+    background: rgba(0,0,0,0.15);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--steam-muted);
+}
+
+.card-footer a {
+    color: var(--steam-blue-l);
+    text-decoration: none;
+}
+
+.card-footer a:hover { text-decoration: underline; }
+
+footer {
+    background: var(--steam-dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 16px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--steam-muted);
+}
+
+/* ---- adicionado na versão final ---- */
+.brand { text-decoration: none; }
+.login-card { margin: 0 auto; }
+.alert { padding: 10px 14px; border-radius: 3px; font-size: 13px; margin-bottom: 16px; }
+.alert-success { background: rgba(144,186,60,0.1); border: 1px solid rgba(144,186,60,0.3); color: #90ba3c; }
+.alert-danger  { background: rgba(180,50,50,0.15); border: 1px solid rgba(200,50,50,0.4); color: #ff8a8a; }
+.alert-warning { background: rgba(232,188,52,0.1); border: 1px solid rgba(232,188,52,0.3); color: #e8bc34; }
+.alert-info    { background: rgba(59,159,232,0.1); border: 1px solid rgba(59,159,232,0.3); color: #66c0f4; }
+.test-hint a { color: var(--steam-blue-l); }
+.erro-campo { display: block; color: #ff8a8a; font-size: 12px; margin-top: 4px; }
+input.campo-invalido { border-color: #ef4444; }

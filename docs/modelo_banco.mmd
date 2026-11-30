@@ -1,0 +1,57 @@
+erDiagram
+    usuarios {
+        int id PK
+        varchar nome
+        varchar email UK
+        varchar senha
+        enum tipo "admin ou gerente"
+        timestamp created_at
+    }
+    clientes {
+        int id PK
+        varchar nome
+        varchar email UK
+        varchar telefone
+        varchar senha
+        timestamp created_at
+    }
+    categorias {
+        int id PK
+        varchar nome UK
+        varchar descricao
+    }
+    games {
+        int id PK
+        int categoria_id FK
+        varchar titulo
+        text descricao
+        enum plataforma
+        decimal preco
+        int estoque
+        varchar imagem
+    }
+    pedidos {
+        int id PK
+        int cliente_id FK
+        enum status
+        enum forma_pagamento
+        decimal total
+        datetime created_at
+    }
+    itens_pedido {
+        int id PK
+        int pedido_id FK
+        int game_id FK
+        int quantidade
+        decimal preco_unitario
+    }
+    tentativas_login {
+        varchar email PK
+        int tentativas
+        datetime bloqueado_ate
+    }
+
+    categorias ||--o{ games : "tem"
+    clientes ||--o{ pedidos : "faz"
+    pedidos ||--|{ itens_pedido : "contem"
+    games ||--o{ itens_pedido : "aparece em"

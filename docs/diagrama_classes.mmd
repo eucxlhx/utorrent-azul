@@ -1,0 +1,101 @@
+classDiagram
+    direction TB
+
+    class Database {
+        -PDO pdo
+        +conectar() PDO
+    }
+    class Model {
+        <<abstract>>
+        #PDO pdo
+    }
+    class Usuario {
+        +int id
+        +string nome
+        +string email
+        +string senha
+        +string tipo
+        +listarUsuarios() array
+        +buscarPorId(id) array
+        +buscarPorEmail(email) array
+        +autenticar(email, senha) array
+        +cadastrar() bool
+        +editar(alterarSenha) bool
+        +deletar() bool
+        +emailExiste(email, ignorarId) bool
+    }
+    class Cliente {
+        +int id
+        +string nome
+        +string email
+        +string telefone
+        +string senha
+        +listarClientes(busca) array
+        +buscarPorId(id) array
+        +autenticar(email, senha) array
+        +cadastrar() int
+        +editar(alterarSenha) bool
+        +deletar() bool
+        +temPedidos(id) bool
+    }
+    class Categoria {
+        +int id
+        +string nome
+        +string descricao
+        +listarCategorias() array
+        +buscarPorId(id) array
+        +cadastrar() bool
+        +editar() bool
+        +deletar() bool
+        +temGames(id) bool
+    }
+    class Game {
+        +int id
+        +int categoria_id
+        +string titulo
+        +string descricao
+        +string plataforma
+        +float preco
+        +int estoque
+        +string imagem
+        +listarGames(busca, categoria, limite, offset) array
+        +contarGames(busca, categoria) int
+        +buscarGamePorId(id) array
+        +cadastrarGame() bool
+        +editarGame() bool
+        +deletarGame() bool
+        +baixarEstoque(id, qtd)
+        +devolverEstoque(id, qtd)
+    }
+    class Pedido {
+        +int id
+        +int cliente_id
+        +string status
+        +string forma_pagamento
+        +array itens
+        +listarPedidos(status) array
+        +buscarPedidoPorId(id) array
+        +buscarItens(id) array
+        +cadastrarPedido() int
+        +editarPedido()
+        +deletarPedido() bool
+        +vendasPorMes(meses) array
+        +relatorio(de, ate, status) array
+    }
+    class TentativaLogin {
+        +minutosBloqueado(email) int
+        +registrarFalha(email) int
+        +limpar(email)
+    }
+
+    Model <|-- Usuario
+    Model <|-- Cliente
+    Model <|-- Categoria
+    Model <|-- Game
+    Model <|-- Pedido
+    Model <|-- TentativaLogin
+    Model ..> Database : usa
+
+    Categoria "1" <-- "0..*" Game : pertence
+    Cliente "1" <-- "0..*" Pedido : faz
+    Pedido "0..*" --> "1..*" Game : itens_pedido
