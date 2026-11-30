@@ -4,8 +4,7 @@ Projeto final de Programação Web: loja virtual de jogos feita em PHP 8 com MyS
 
 ## Integrantes
 
-- Maria Fernanda
-- (adicionar os demais integrantes, se houver)
+- Maria Fernanda Bicalho Veloso
 
 ## Tema da loja
 
@@ -187,4 +186,4 @@ Os outros clientes (`larissa@gmail.com`, `rafael@hotmail.com`, `bianca@gmail.com
 
 ## Link do repositório
 
-https://github.com/SEU-USUARIO/loja_games
+https://github.com/eucxlhx/utorrent-azul
